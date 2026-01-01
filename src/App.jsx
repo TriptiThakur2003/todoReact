@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header";
+import ToDoList from './components/ToDoList'
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -36,6 +37,7 @@ function App() {
         </button>
 
         {/* Todo list will be rendered here later */}
+        <ToDoList todos={todos} />
       </div>
     </>
   );
