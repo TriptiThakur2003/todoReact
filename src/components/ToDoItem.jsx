@@ -1,11 +1,49 @@
-function ToDoItem({ todo }) {
+import { useState } from "react";
+
+function ToDoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedText, setEditedText] = useState(todo.text);
+
+  const handleSave = () => {
+    if (editedText.trim() === "") return;
+    editTodo(todo.id, editedText);
+    setIsEditing(false);
+  };
+
   return (
     <div style={styles.item}>
-      <input type="checkbox" />
+      <input
+        type="checkbox"
+        checked={todo.completed}
+        onChange={() => toggleTodo(todo.id)}
+      />
 
-      <span style={styles.text}>{todo.text}</span>
+      {isEditing ? (
+        <input
+          type="text"
+          value={editedText}
+          onChange={(e) => setEditedText(e.target.value)}
+        />
+      ) : (
+        <span
+          style={{
+            ...styles.text,
+            textDecoration: todo.completed ? "line-through" : "none",
+          }}
+        >
+          {todo.text}
+        </span>
+      )}
 
-      <button style={styles.deleteBtn}>Delete</button>
+      {isEditing ? (
+        <button onClick={handleSave}>Save</button>
+      ) : (
+        <button onClick={() => setIsEditing(true)}>Edit</button>
+      )}
+
+      <button onClick={() => deleteTodo(todo.id)} style={styles.deleteBtn}>
+        Delete
+      </button>
     </div>
   );
 }

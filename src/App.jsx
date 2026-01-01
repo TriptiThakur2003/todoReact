@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header";
-import ToDoList from './components/ToDoList'
+import ToDoList from "./components/ToDoList";
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -17,6 +17,26 @@ function App() {
 
     setTodos([...todos, newTodo]);
     setInput("");
+  };
+
+  const toggleTodo = (id) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
+  };
+
+  const deleteTodo = (id) => {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  };
+
+  const editTodo = (id, newText) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText } : todo
+      )
+    );
   };
 
   return (
@@ -36,13 +56,17 @@ function App() {
           Add Todo
         </button>
 
-        {/* Todo list will be rendered here later */}
-        <ToDoList todos={todos} />
+        <ToDoList
+          todos={todos}
+          toggleTodo={toggleTodo}
+          deleteTodo={deleteTodo}
+          editTodo={editTodo}
+        />
       </div>
     </>
   );
 }
-
+  
 const styles = {
   container: {
     padding: "20px",
