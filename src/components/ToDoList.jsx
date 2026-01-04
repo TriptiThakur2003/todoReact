@@ -17,4 +17,3 @@ function ToDoList({ todos, toggleTodo, deleteTodo, editTodo }) {
 }
 
 export default ToDoList;
-

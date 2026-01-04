@@ -34,9 +34,7 @@ function App() {
 
   const editTodo = (id, newText) => {
     setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, text: newText } : todo
-      )
+      todos.map((todo) => (todo.id === id ? { ...todo, text: newText } : todo))
     );
   };
 
@@ -50,12 +48,12 @@ function App() {
             type="text"
             placeholder="Enter a new task..."
             value={input}
-            onChange={(e) => setInput(e.target.value)} 
+            onChange={(e) => setInput(e.target.value)}
             id="todo-input"
-            className="inputTask" 
+            className="inputTask"
           />
 
-          <button onClick={addTodo} className="btnTask"  >
+          <button onClick={addTodo} className="btnTask">
             <i className="bi bi-plus-lg"></i>
           </button>
         </div>
@@ -69,6 +67,5 @@ function App() {
     </div>
   );
 }
-  
 
 export default App;
