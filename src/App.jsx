@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import ToDoList from "./components/ToDoList";
+import "./App.css";
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -40,22 +41,24 @@ function App() {
   };
 
   return (
-    <>
+    <div className="hero">
       <Header />
 
-      <div style={styles.container}>
-        <input
-          type="text"
-          placeholder="Enter a new task..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          style={styles.input}
-        />
+      <div className="container">
+        <div className="todInput">
+          <input
+            type="text"
+            placeholder="Enter a new task..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)} 
+            id="todo-input"
+            className="inputTask" 
+          />
 
-        <button onClick={addTodo} style={styles.button}>
-          Add Todo
-        </button>
-
+          <button onClick={addTodo} className="btnTask"  >
+            <i className="bi bi-plus-lg"></i>
+          </button>
+        </div>
         <ToDoList
           todos={todos}
           toggleTodo={toggleTodo}
@@ -63,30 +66,9 @@ function App() {
           editTodo={editTodo}
         />
       </div>
-    </>
+    </div>
   );
 }
   
-const styles = {
-  container: {
-    padding: "20px",
-    textAlign: "center",
-  },
-  input: {
-    padding: "10px 20px", 
-    width: "250px",
-    marginRight: "10px",
-    borderRadius: "10px",
-    outline:'none',
-    background: '#242424',
-    border: '2px solid #242424'
-  },
-  button: {
-    padding: "10px 16px",
-    cursor: "pointer",
-    borderRadius: "10px",
-    border: '2px solid #242424'
-  },
-};
 
 export default App;

@@ -11,59 +11,48 @@ function ToDoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
   };
 
   return (
-    <div style={styles.item}>
-      <input
-        type="checkbox"
-        checked={todo.completed}
-        onChange={() => toggleTodo(todo.id)}
-      />
-
+    <div  className="item">
+      <div className="itemContent">
+      <i
+        className={`tickIcon bi ${
+          todo.completed ? "bi-check2-circle saveBtn" : "bi-circle"
+        } statusIcon`}
+        onClick={() => toggleTodo(todo.id)}
+      ></i>
       {isEditing ? (
-        <input
+        <input 
+          className="inputTaskAdded"
           type="text"
           value={editedText}
           onChange={(e) => setEditedText(e.target.value)}
+          id="inputTaskEdit"
         />
       ) : (
-        <span
-          style={{
-            ...styles.text,
-            textDecoration: todo.completed ? "line-through" : "none",
+        <p
+        className="text"
+          style={{textDecoration: todo.completed ? "line-through" : "none",
           }}
         >
           {todo.text}
-        </span>
+        </p>
       )}
+      </div>
+      <div className="itemContent">
+        {isEditing ? (
+          <button onClick={handleSave} className="saveBtn">
+              <i className="bi bi-check-circle"></i>
+              </button>
+        ) : (
+          <button onClick={() => setIsEditing(true)} className="editBtn"><i className="bi bi-pencil-square"></i></button>
+        )}
 
-      {isEditing ? (
-        <button onClick={handleSave}>Save</button>
-      ) : (
-        <button onClick={() => setIsEditing(true)}>Edit</button>
-      )}
-
-      <button onClick={() => deleteTodo(todo.id)} style={styles.deleteBtn}>
-        Delete
-      </button>
+        <button onClick={() => deleteTodo(todo.id)} className="deleteBtn">
+          <i className="bi bi-x-circle"></i>
+        </button>
+        </div>
     </div>
   );
 }
-
-const styles = {
-  item: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "10px",
-    marginTop: "10px",
-  },
-  text: {
-    minWidth: "200px",
-    textAlign: "left",
-  },
-  deleteBtn: {
-    padding: "4px 8px",
-    cursor: "pointer",
-  },
-};
+ 
 
 export default ToDoItem;
